@@ -6,6 +6,8 @@ import { SITE_URL, SITE_NAME, EXCHANGE_COUNT } from "@/lib/site";
 import { Breadcrumbs, articleJsonLd, faqJsonLd } from "@/app/components/Seo";
 import PairLive from "./PairLive";
 
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
   return pairs.map((p) => ({ pair: p.slug }));
 }

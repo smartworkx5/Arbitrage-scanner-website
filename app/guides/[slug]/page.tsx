@@ -8,6 +8,8 @@ import { ArticleBody } from "@/app/components/ArticleBody";
 import { Breadcrumbs, articleJsonLd, faqJsonLd } from "@/app/components/Seo";
 import TrialCta from "@/app/components/TrialCta";
 
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
   return guides.map((g) => ({ slug: g.slug }));
 }
