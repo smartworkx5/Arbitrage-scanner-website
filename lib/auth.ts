@@ -45,9 +45,10 @@ export const authOptions: NextAuthOptions = {
       // sessions_revoked_at timestamp is invalid, even though sessions
       // otherwise live for years.
       try {
-        if (token.email && token.iat) {
+        const issuedAt = typeof token.iat === "number" ? token.iat : null;
+        if (token.email && issuedAt) {
           const revokedAt = await getSessionsRevokedAt(token.email);
-          if (revokedAt && token.iat * 1000 < revokedAt) {
+          if (revokedAt && issuedAt * 1000 < revokedAt) {
             return {};
           }
         }
