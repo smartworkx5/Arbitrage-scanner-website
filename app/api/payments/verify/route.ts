@@ -8,6 +8,7 @@ import {
   markPaymentVerified,
 } from "@/lib/db";
 import { findMatchingPayment, isBinancePayConfigured } from "@/lib/binance";
+import { rateLimit } from "@/lib/rate-limit";
 
 export const dynamic = "force-dynamic";
 
@@ -26,6 +27,12 @@ export async function POST(req: NextRequest) {
   const email = session?.user?.email;
   if (!email) {
     return NextResponse.json({ error: "You must be signed in." }, { status: 401 });
+  }
+  if (!rateLimit(`verify:${email.toLowerCase()}`, 5, 10 * 60_000)) {
+    return NextResponse.json(
+      { ok: false, error: "Too many verification attempts. Please wait a few minutes and try again." },
+      { status: 429 }
+    );
   }
   if (!isDbConfigured()) {
     return NextResponse.json({ error: "Database not configured." }, { status: 503 });
@@ -77,7 +84,19 @@ export async function POST(req: NextRequest) {
     });
   }
 
-  await markPaymentVerified(paymentId, result.tx.transactionId, result.via);
+  try {
+    await markPaymentVerified(paymentId, result.tx.transactionId, result.via);
+  } catch (err) {
+    // Unique-index race: another request activated with this txn first.
+    const message = err instanceof Error ? err.message : "";
+    if (/unique|duplicate/i.test(message)) {
+      return NextResponse.json({
+        ok: false,
+        error: "That Binance transaction has already been used to activate another account.",
+      });
+    }
+    throw err;
+  }
   return NextResponse.json({
     ok: true,
     message: "Payment confirmed on Binance — Pro is now active.",

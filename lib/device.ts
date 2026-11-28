@@ -22,6 +22,7 @@
 //   always carries a device id.
 // ---------------------------------------------------------------------------
 
+import { createHmac, timingSafeEqual } from "crypto";
 import {
   bindDevice,
   getDeviceBinding,
@@ -35,6 +36,40 @@ export const DEVICE_STORAGE_KEY = "cs_device_id";
 
 export function isValidDeviceId(value: string | null | undefined): value is string {
   return Boolean(value) && /^[A-Za-z0-9_-]{8,128}$/.test(value as string);
+}
+
+// Device tokens are HMAC-signed server-side so a client cannot forge
+// another device's id. Legacy unsigned ids are still accepted (existing
+// bindings keep working) but new ids are issued signed via /api/device-id.
+function deviceSecret(): string {
+  return process.env.DEVICE_ID_SECRET ?? process.env.NEXTAUTH_SECRET ?? "";
+}
+
+export function signDeviceId(deviceId: string): string {
+  const secret = deviceSecret();
+  if (!secret) return deviceId;
+  const sig = createHmac("sha256", secret).update(deviceId).digest("base64url");
+  return `${deviceId}.${sig}`;
+}
+
+/** Returns the raw device id for a signed token or a legacy plain id. */
+export function parseDeviceToken(value: string | null | undefined): string | null {
+  if (!value) return null;
+  const dot = value.lastIndexOf(".");
+  if (dot > 0) {
+    const id = value.slice(0, dot);
+    const sig = value.slice(dot + 1);
+    const secret = deviceSecret();
+    if (secret && isValidDeviceId(id)) {
+      const expected = createHmac("sha256", secret).update(id).digest("base64url");
+      const a = Buffer.from(sig);
+      const b = Buffer.from(expected);
+      if (a.length === b.length && timingSafeEqual(a, b)) return id;
+      return null;
+    }
+    return null;
+  }
+  return isValidDeviceId(value) ? value : null;
 }
 
 /** Show only enough of an email to recognise it: ta***@gmail.com */
@@ -53,6 +88,12 @@ export type DeviceAccess =
       reason: "device_already_registered";
       registeredEmail: string;
       registeredEmailMasked: string;
+    }
+  | {
+      allowed: false;
+      reason: "device_required";
+      registeredEmail: "";
+      registeredEmailMasked: "";
     };
 
 export async function resolveDeviceAccess(
@@ -64,17 +105,28 @@ export async function resolveDeviceAccess(
   if (isLifetimeAdmin(email)) {
     return { allowed: true, bound: false, skipped: true };
   }
-  if (!isDbConfigured() || !isValidDeviceId(deviceId)) {
+  if (!isDbConfigured()) {
     return { allowed: true, bound: false, skipped: true };
   }
+  const rawDeviceId = parseDeviceToken(deviceId);
+  if (!rawDeviceId) {
+    // No usable device token: do not create/allow an account gate pass.
+    // The client mints one via /api/device-id and retries.
+    return {
+      allowed: false,
+      reason: "device_required",
+      registeredEmail: "",
+      registeredEmailMasked: "",
+    };
+  }
   try {
-    const binding = await getDeviceBinding(deviceId as string);
+    const binding = await getDeviceBinding(rawDeviceId);
     if (!binding) {
-      await bindDevice(deviceId as string, email, userAgent);
+      await bindDevice(rawDeviceId, email, userAgent);
       return { allowed: true, bound: true };
     }
     if (binding.email.toLowerCase() === email.toLowerCase()) {
-      await touchDeviceBinding(deviceId as string);
+      await touchDeviceBinding(rawDeviceId);
       return { allowed: true, bound: true };
     }
     return {

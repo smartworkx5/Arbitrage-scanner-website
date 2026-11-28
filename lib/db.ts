@@ -1,3 +1,4 @@
+import { randomInt } from "crypto";
 import { createPool } from "@vercel/postgres";
 
 // ---------------------------------------------------------------------------
@@ -175,7 +176,7 @@ export async function ensurePaymentVerificationColumns(): Promise<void> {
 function generateVerificationCode(): string {
   const alphabet = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
   let code = "";
-  for (let i = 0; i < 6; i++) code += alphabet[Math.floor(Math.random() * alphabet.length)];
+  for (let i = 0; i < 8; i++) code += alphabet[randomInt(alphabet.length)];
   return `CS-${code}`;
 }
 
@@ -235,6 +236,22 @@ export async function markPaymentVerified(
   return userEmail;
 }
 
+let sessionRevocationReady = false;
+
+/** Epoch ms when this user's sessions were revoked, or null. */
+export async function getSessionsRevokedAt(email: string): Promise<number | null> {
+  if (!sessionRevocationReady) {
+    await rows(`ALTER TABLE users ADD COLUMN IF NOT EXISTS sessions_revoked_at TIMESTAMPTZ`);
+    sessionRevocationReady = true;
+  }
+  const result = await rows<{ sessions_revoked_at: string | null }>(
+    `SELECT sessions_revoked_at FROM users WHERE email = $1 LIMIT 1`,
+    [email]
+  );
+  const value = result[0]?.sessions_revoked_at;
+  return value ? new Date(value).getTime() : null;
+}
+
 export async function setPaymentStatus(paymentId: number, status: "approved" | "rejected"): Promise<void> {
   const updated = await rows<DbPayment>(
     "UPDATE payments SET status = $1 WHERE id = $2 RETURNING user_email",
@@ -266,7 +283,7 @@ const CODE_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 function generateCode(): string {
   let code = "";
   for (let i = 0; i < 8; i++) {
-    code += CODE_ALPHABET[Math.floor(Math.random() * CODE_ALPHABET.length)];
+    code += CODE_ALPHABET[randomInt(CODE_ALPHABET.length)];
   }
   return code;
 }

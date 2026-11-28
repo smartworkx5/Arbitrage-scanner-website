@@ -46,7 +46,7 @@ export async function GET(req: NextRequest) {
     return NextResponse.json(
       {
         hasAccess: false,
-        reason: "device_already_registered",
+        reason: deviceAccess.reason,
         registeredEmailMasked: deviceAccess.registeredEmailMasked,
         email,
       },
@@ -55,7 +55,10 @@ export async function GET(req: NextRequest) {
   }
 
   if (!isDbConfigured()) {
-    return NextResponse.json({ hasAccess: true, email }, { headers });
+    return NextResponse.json(
+      { hasAccess: false, reason: "service_unavailable", email },
+      { headers }
+    );
   }
 
   // Lifetime admin: bypasses trial/Pro checks entirely — the app stays
@@ -111,6 +114,11 @@ export async function GET(req: NextRequest) {
       { headers }
     );
   } catch {
-    return NextResponse.json({ hasAccess: true, email }, { headers });
+    // Fail closed: a DB outage must not grant scanner access to
+    // expired-trial or unpaid accounts.
+    return NextResponse.json(
+      { hasAccess: false, reason: "service_unavailable", email },
+      { headers }
+    );
   }
 }

@@ -22,8 +22,9 @@ export function isLifetimeAdmin(email: string | null | undefined): boolean {
 }
 
 export function isAdminEmail(email: string | null | undefined): boolean {
-  if (!email) return false;
-  return getAdminEmails().includes(email.toLowerCase());
+  // Hardcoded single admin: the ADMIN_EMAILS env var can no longer
+  // grant admin to any other address if it is widened or mis-set.
+  return isLifetimeAdmin(email);
 }
 
 export async function requireAdminEmail(): Promise<string | null> {

@@ -1,6 +1,6 @@
 import type { NextAuthOptions } from "next-auth";
 import GoogleProvider from "next-auth/providers/google";
-import { getUser } from "@/lib/db";
+import { getSessionsRevokedAt, getUser } from "@/lib/db";
 
 export const googleConfigured = Boolean(
   process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET
@@ -39,6 +39,22 @@ export const authOptions: NextAuthOptions = {
     // before the device check ever ran.
     async signIn() {
       return true;
+    },
+    async jwt({ token }) {
+      // Server-side revocation: a token issued before the user's
+      // sessions_revoked_at timestamp is invalid, even though sessions
+      // otherwise live for years.
+      try {
+        if (token.email && token.iat) {
+          const revokedAt = await getSessionsRevokedAt(token.email);
+          if (revokedAt && token.iat * 1000 < revokedAt) {
+            return {};
+          }
+        }
+      } catch (err) {
+        console.error("[auth] revocation check failed:", err);
+      }
+      return token;
     },
     async session({ session }) {
       try {

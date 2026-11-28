@@ -1,7 +1,9 @@
+import { timingSafeEqual } from "crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { getUser, isDbConfigured, isProActive, proExpiresAt } from "@/lib/db";
 import { resolveDeviceAccess } from "@/lib/device";
 import { isLifetimeAdmin } from "@/lib/admin";
+import { clientIp, rateLimit } from "@/lib/rate-limit";
 
 export const dynamic = "force-dynamic";
 
@@ -26,8 +28,14 @@ export async function GET(req: NextRequest) {
   if (!apiKey) {
     return NextResponse.json({ error: "Access API not configured." }, { status: 503 });
   }
-  if (req.headers.get("x-api-key") !== apiKey) {
+  const providedKey = req.headers.get("x-api-key") ?? "";
+  const keyA = Buffer.from(providedKey);
+  const keyB = Buffer.from(apiKey);
+  if (keyA.length !== keyB.length || !timingSafeEqual(keyA, keyB)) {
     return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
+  }
+  if (!rateLimit(`access:${clientIp(req)}`, 60, 60_000)) {
+    return NextResponse.json({ error: "Too many requests." }, { status: 429 });
   }
 
   const email = req.nextUrl.searchParams.get("email")?.trim().toLowerCase();

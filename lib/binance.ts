@@ -97,7 +97,11 @@ function isCompleted(tx: BinancePayTx): boolean {
   const failed = strings.some((s) =>
     ["FAILED", "CANCELLED", "CANCELED", "REJECTED", "REFUNDED"].includes(s.toUpperCase())
   );
-  return !failed && (status !== undefined || true);
+  // If the record carries any recognisable status token, require an
+  // explicit success token; only records with no status tokens at all
+  // fall back to "settled unless failed".
+  const hasStatusToken = status !== undefined || failed;
+  return hasStatusToken ? status !== undefined && !failed : true;
 }
 
 export async function fetchPayTransactions(
