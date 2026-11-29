@@ -2,6 +2,7 @@
 
 import { signIn } from "next-auth/react";
 import { useState } from "react";
+import { ensureDeviceId } from "../components/DeviceId";
 
 export default function SignInButton({ configured }: { configured: boolean }) {
   const [loading, setLoading] = useState(false);
@@ -12,7 +13,19 @@ export default function SignInButton({ configured }: { configured: boolean }) {
       disabled={!configured || loading}
       onClick={() => {
         setLoading(true);
-        void signIn("google", { callbackUrl: "/dashboard" });
+        void (async () => {
+          // The signed device token must exist before Google redirects
+          // away, or the dashboard gate returns device_required.
+          await ensureDeviceId();
+          const requested = new URLSearchParams(window.location.search).get(
+            "callbackUrl"
+          );
+          const callbackUrl =
+            requested === "/payment" || requested === "/app/"
+              ? requested
+              : "/dashboard";
+          await signIn("google", { callbackUrl });
+        })();
       }}
       className="btn-primary w-full disabled:cursor-not-allowed disabled:opacity-50"
     >

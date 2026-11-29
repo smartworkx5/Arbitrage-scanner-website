@@ -253,26 +253,53 @@ export default function App() {
   // even when the shell came from the service-worker cache).
   const verifyAccess = useCallback(async (): Promise<boolean> => {
     try {
-      // One device = one account: the scanner shell is not served by
-      // Next.js, so it must set the same cs_device_id cookie itself
-      // before calling /api/app-session (same restore logic as the
-      // website's DeviceId component: cookie wins, else localStorage).
-      const cookieMatch = document.cookie
-        .split('; ')
-        .find((part) => part.startsWith('cs_device_id='));
-      const cookieId = cookieMatch
-        ? decodeURIComponent(cookieMatch.slice('cs_device_id='.length))
-        : null;
-      const storedId = window.localStorage.getItem('cs_device_id');
-      const deviceId =
-        cookieId || storedId || crypto.randomUUID().replace(/-/g, '');
-      try {
-        window.localStorage.setItem('cs_device_id', deviceId);
-      } catch {
-        // Private mode — the cookie alone still works.
-      }
-      document.cookie = `cs_device_id=${encodeURIComponent(deviceId)}; path=/; max-age=31536000; SameSite=Lax`;
-      const res = await fetch('/api/app-session', { cache: 'no-store' });
+      // One device = one account: obtain the server-signed device token
+      // before calling /api/app-session. The shell never mints an id
+      // itself — unsigned ids are rejected by the gate. A token surviving
+      // in only one store is restored to the other before the fetch, so
+      // /api/device-id can migrate/refresh it.
+      const ensureSignedDeviceToken = async (): Promise<void> => {
+        const cookieMatch = document.cookie
+          .split('; ')
+          .find((part) => part.startsWith('cs_device_id='));
+        const cookieId = cookieMatch
+          ? decodeURIComponent(cookieMatch.slice('cs_device_id='.length))
+          : null;
+        let storedId: string | null = null;
+        try {
+          storedId = window.localStorage.getItem('cs_device_id');
+        } catch {
+          storedId = null;
+        }
+        const candidate = cookieId || storedId;
+        if (candidate && !cookieId) {
+          document.cookie = `cs_device_id=${encodeURIComponent(candidate)}; path=/; max-age=315360000; SameSite=Lax`;
+        }
+        try {
+          const tokenRes = await fetch('/api/device-id', {
+            cache: 'no-store',
+            credentials: 'same-origin',
+          });
+          if (!tokenRes.ok) return;
+          const tokenData = await tokenRes.json().catch(() => null);
+          const token =
+            typeof tokenData?.deviceId === 'string' ? tokenData.deviceId : null;
+          if (token && token.length <= 256) {
+            try {
+              window.localStorage.setItem('cs_device_id', token);
+            } catch {
+              // Private mode — the cookie alone still works.
+            }
+            document.cookie = `cs_device_id=${encodeURIComponent(token)}; path=/; max-age=315360000; SameSite=Lax`;
+          }
+        } catch {
+          // Standalone deployment without the gate endpoint, or a network
+          // failure: /api/app-session below decides (404 grants access).
+        }
+      };
+
+      await ensureSignedDeviceToken();
+      let res = await fetch('/api/app-session', { cache: 'no-store' });
       if (res.status === 404) {
         // Standalone deployment without the gate endpoint — nothing to verify against.
         setAccessState('granted');
@@ -282,7 +309,18 @@ export default function App() {
         setAccessState('error');
         return false;
       }
-      const data = await res.json().catch(() => null);
+      let data = await res.json().catch(() => null);
+      if (data?.reason === 'device_required') {
+        // The gate had no valid signed token (e.g. first boot raced the
+        // token fetch): obtain one and retry the session check once.
+        await ensureSignedDeviceToken();
+        res = await fetch('/api/app-session', { cache: 'no-store' });
+        if (!res.ok) {
+          setAccessState('error');
+          return false;
+        }
+        data = await res.json().catch(() => null);
+      }
       if (data?.hasAccess) {
         setAccessState('granted');
         return true;

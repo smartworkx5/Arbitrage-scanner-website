@@ -45,6 +45,11 @@ export default async function DashboardPage() {
     (await headers()).get("user-agent")
   );
   if (!deviceAccess.allowed) {
+    if (deviceAccess.reason === "device_required") {
+      // No valid signed token yet (e.g. the token fetch raced sign-in):
+      // /signin fetches one before the Google redirect, then returns here.
+      redirect("/signin?callbackUrl=%2Fdashboard");
+    }
     redirect(
       `/device-blocked?registered=${encodeURIComponent(
         deviceAccess.registeredEmailMasked

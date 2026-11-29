@@ -2,12 +2,12 @@
 // One device = one account (server-side device binding).
 //
 // How it works:
-// - The browser/app generates a random device id once (see
-//   app/components/DeviceId.tsx and the scanner shell in vite-app) and
-//   stores it in localStorage + the `cs_device_id` cookie (path=/).
-// - On every gated request the server looks that id up in
-//   `device_bindings`. The FIRST email ever seen on a device wins:
-//   a second email on the same device is blocked with
+// - The server issues a random device id via /api/device-id and signs it
+//   with an HMAC. The browser/app stores that signed token in
+//   localStorage + the `cs_device_id` cookie (path=/).
+// - On every gated request the server verifies the signature, then looks
+//   the raw id up in `device_bindings`. The FIRST email ever seen on a
+//   device wins: a second email on the same device is blocked with
 //   `device_already_registered` and shown the masked first email, and no
 //   user row is created for the blocked email.
 // - The reverse is intentionally NOT enforced: one email may still sign
@@ -15,11 +15,14 @@
 // - Lifetime admins are exempt (and never create a binding), so an admin
 //   testing from a device cannot poison that device for a real user, and
 //   an admin can always reach /admin to unbind a device.
-// - If no database is configured, or the device id is missing, the check
-//   is skipped (fail-open, matching the existing access policy) — the
-//   binding cannot be enforced without a database. On the website the
-//   cookie is set on /signin before Google sign-in, so a normal login
-//   always carries a device id.
+// - If no database is configured the check is skipped (the binding cannot
+//   be enforced without a database). A missing/invalid/unsigned device
+//   token fails closed with `device_required`; the client obtains a
+//   signed token from /api/device-id and retries. Legacy unsigned ids
+//   are migrated only by /api/device-id, and only when a binding already
+//   exists for that id, so an attacker cannot sign an arbitrary fresh id.
+//   On the website the token is fetched on /signin before Google
+//   sign-in, so a normal login carries a signed device token.
 // ---------------------------------------------------------------------------
 
 import { createHmac, timingSafeEqual } from "crypto";
@@ -39,8 +42,9 @@ export function isValidDeviceId(value: string | null | undefined): value is stri
 }
 
 // Device tokens are HMAC-signed server-side so a client cannot forge
-// another device's id. Legacy unsigned ids are still accepted (existing
-// bindings keep working) but new ids are issued signed via /api/device-id.
+// another device's id or choose a fresh id to escape an existing binding.
+// The gate accepts signed tokens only. Legacy unsigned ids are handled
+// solely by /api/device-id's migration path (see that route).
 function deviceSecret(): string {
   return process.env.DEVICE_ID_SECRET ?? process.env.NEXTAUTH_SECRET ?? "";
 }
@@ -52,24 +56,34 @@ export function signDeviceId(deviceId: string): string {
   return `${deviceId}.${sig}`;
 }
 
-/** Returns the raw device id for a signed token or a legacy plain id. */
-export function parseDeviceToken(value: string | null | undefined): string | null {
+/** Returns the raw device id only for a valid HMAC-signed token. */
+export function parseSignedDeviceToken(
+  value: string | null | undefined
+): string | null {
   if (!value) return null;
   const dot = value.lastIndexOf(".");
-  if (dot > 0) {
-    const id = value.slice(0, dot);
-    const sig = value.slice(dot + 1);
-    const secret = deviceSecret();
-    if (secret && isValidDeviceId(id)) {
-      const expected = createHmac("sha256", secret).update(id).digest("base64url");
-      const a = Buffer.from(sig);
-      const b = Buffer.from(expected);
-      if (a.length === b.length && timingSafeEqual(a, b)) return id;
-      return null;
-    }
-    return null;
-  }
+  if (dot <= 0) return null;
+  const id = value.slice(0, dot);
+  const sig = value.slice(dot + 1);
+  const secret = deviceSecret();
+  if (!secret || !isValidDeviceId(id)) return null;
+  const expected = createHmac("sha256", secret).update(id).digest("base64url");
+  const a = Buffer.from(sig);
+  const b = Buffer.from(expected);
+  return a.length === b.length && timingSafeEqual(a, b) ? id : null;
+}
+
+/** Returns a legacy unsigned id (migration input only, never a gate pass). */
+export function parseLegacyDeviceId(
+  value: string | null | undefined
+): string | null {
+  if (!value || value.includes(".")) return null;
   return isValidDeviceId(value) ? value : null;
+}
+
+/** Gate parser: signed tokens only. */
+export function parseDeviceToken(value: string | null | undefined): string | null {
+  return parseSignedDeviceToken(value);
 }
 
 /** Show only enough of an email to recognise it: ta***@gmail.com */
@@ -110,8 +124,8 @@ export async function resolveDeviceAccess(
   }
   const rawDeviceId = parseDeviceToken(deviceId);
   if (!rawDeviceId) {
-    // No usable device token: do not create/allow an account gate pass.
-    // The client mints one via /api/device-id and retries.
+    // No valid signed device token: do not create/allow an account gate
+    // pass. The client obtains one via /api/device-id and retries.
     return {
       allowed: false,
       reason: "device_required",

@@ -9,12 +9,13 @@ const DEVICE_COOKIE = "cs_device_id";
 const DEVICE_STORAGE_KEY = "cs_device_id";
 
 /**
- * One device = one account: give this browser a stable random id and keep
- * it in BOTH localStorage and a path=/ cookie, restoring one from the
- * other if only one survives (e.g. cookies cleared but storage kept).
- * The server reads the cookie on gated requests; the id itself carries
- * no personal data. Runs on every Next.js page via the root layout, so
- * it is already set on /signin before Google sign-in redirects away.
+ * One device = one account: obtain the server-signed device token from
+ * /api/device-id and keep it in BOTH localStorage and a path=/ cookie.
+ * The client never mints an id itself — unsigned ids are rejected by the
+ * gate. A token surviving in only one store is restored to the other
+ * before the fetch, so /api/device-id can migrate/refresh it. Runs on
+ * every Next.js page via the root layout, so it is set on /signin before
+ * Google sign-in redirects away.
  */
 function readCookie(): string | null {
   const match = document.cookie
@@ -23,7 +24,22 @@ function readCookie(): string | null {
   return match ? decodeURIComponent(match.slice(DEVICE_COOKIE.length + 1)) : null;
 }
 
-export function ensureDeviceId(): string {
+function writeCookie(token: string): void {
+  document.cookie = `${DEVICE_COOKIE}=${encodeURIComponent(
+    token
+  )}; path=/; max-age=315360000; SameSite=Lax`;
+}
+
+function storeToken(token: string): void {
+  try {
+    window.localStorage.setItem(DEVICE_STORAGE_KEY, token);
+  } catch {
+    // Storage unavailable (private mode) — the cookie alone still works.
+  }
+  writeCookie(token);
+}
+
+export async function ensureDeviceId(): Promise<string | null> {
   const fromCookie = readCookie();
   let fromStorage: string | null = null;
   try {
@@ -31,21 +47,32 @@ export function ensureDeviceId(): string {
   } catch {
     fromStorage = null;
   }
-  const id = fromCookie || fromStorage || crypto.randomUUID().replace(/-/g, "");
+  const candidate = fromCookie || fromStorage;
+  if (candidate && !fromCookie) writeCookie(candidate);
+
   try {
-    window.localStorage.setItem(DEVICE_STORAGE_KEY, id);
+    const res = await fetch("/api/device-id", {
+      cache: "no-store",
+      credentials: "same-origin",
+    });
+    if (!res.ok) return candidate;
+    const data = (await res.json().catch(() => null)) as {
+      deviceId?: unknown;
+    } | null;
+    const token = typeof data?.deviceId === "string" ? data.deviceId : null;
+    if (token && token.length <= 256) {
+      storeToken(token);
+      return token;
+    }
   } catch {
-    // Storage unavailable (private mode) — the cookie alone still works.
+    // Network failure: keep any existing token; gated pages retry.
   }
-  document.cookie = `${DEVICE_COOKIE}=${encodeURIComponent(
-    id
-  )}; path=/; max-age=31536000; SameSite=Lax`;
-  return id;
+  return candidate;
 }
 
 export default function DeviceId() {
   useEffect(() => {
-    ensureDeviceId();
+    void ensureDeviceId();
   }, []);
   return null;
 }

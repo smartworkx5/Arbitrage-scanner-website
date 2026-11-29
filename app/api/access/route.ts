@@ -43,10 +43,11 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ error: "Missing or invalid ?email= parameter." }, { status: 400 });
   }
 
-  // One device = one account, when the caller sends a device id
-  // (?device_id= or header x-device-id). Callers that send none cannot
-  // be checked — that is the old native-app path, which must be updated
-  // to send its device id before this gate can block it.
+  // One device = one account, when the caller sends a signed device
+  // token (?device_id= or header x-device-id, issued by /api/device-id).
+  // Callers that send none cannot be checked — that is the old native-app
+  // path, which must be updated to send its signed token before this
+  // gate can block it. Unsigned ids are rejected as device_required.
   const deviceId =
     req.nextUrl.searchParams.get("device_id") ??
     req.headers.get("x-device-id");
@@ -61,7 +62,7 @@ export async function GET(req: NextRequest) {
         email,
         hasAccess: false,
         plan: null,
-        reason: "device_already_registered",
+        reason: deviceAccess.reason,
         registeredEmailMasked: deviceAccess.registeredEmailMasked,
       });
     }
