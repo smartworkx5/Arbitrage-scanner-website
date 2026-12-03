@@ -19,7 +19,7 @@ import { siteJsonLd } from "./components/Seo";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `Cryptoscopia | Crypto Arbitrage Scanner — Real-Time Price Gaps Across ${EXCHANGE_COUNT} Exchanges`,
+    default: `Crypto Arbitrage Scanner — Real-Time Price Gaps | Cryptoscopia`,
     template: "%s | Cryptoscopia",
   },
   description: SITE_DESCRIPTION,

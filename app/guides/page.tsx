@@ -91,6 +91,9 @@ export default function GuidesHub() {
             <Link href="/live" className="btn-secondary">
               Live spreads
             </Link>
+            <Link href="/#pricing" className="btn-secondary">
+              See pricing
+            </Link>
           </div>
         </div>
       </div>

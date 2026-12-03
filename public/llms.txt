@@ -1,0 +1,17 @@
+# Cryptoscopia
+
+Cryptoscopia is a real-time crypto arbitrage scanner. It compares prices across 16 exchanges and ranks cross-exchange, CEX vs DEX, triangular and funding-rate spreads. A paper trading bot lets users practice with virtual money.
+
+No scanner can guarantee profits. Spreads can vanish before a transfer completes; always calculate net profit after trading and withdrawal fees.
+
+## Key pages
+- Home: https://cryptoscopia.com/
+- Live spreads preview: https://cryptoscopia.com/live
+- Arbitrage calculator: https://cryptoscopia.com/arbitrage-calculator
+- Guides: https://cryptoscopia.com/guides
+- Exchange comparisons: https://cryptoscopia.com/arbitrage
+- Blog: https://cryptoscopia.com/blog
+- About: https://cryptoscopia.com/about
+
+## Pricing
+Free 3-day trial with Google sign-in, no credit card. Pro is $24.99 per month, paid via Binance USDT with note-code auto-verification and manual screenshot review as fallback.

@@ -45,7 +45,7 @@ const appScreenshots = [
 ];
 
 export const metadata: Metadata = {
-  title: `Cryptoscopia | Crypto Arbitrage Scanner — Real-Time Price Gaps Across ${EXCHANGE_COUNT} Exchanges`,
+  title: `Crypto Arbitrage Scanner — Real-Time Price Gaps | Cryptoscopia`,
   description: SITE_DESCRIPTION,
   keywords: [
     "crypto arbitrage scanner",
@@ -65,7 +65,7 @@ export const metadata: Metadata = {
     type: "website",
     url: `${siteUrl}/`,
     siteName: "Cryptoscopia",
-    title: `Cryptoscopia | Crypto Arbitrage Scanner — Real-Time Price Gaps Across ${EXCHANGE_COUNT} Exchanges`,
+    title: `Crypto Arbitrage Scanner — Real-Time Price Gaps | Cryptoscopia`,
     description:
       `Find real-time crypto arbitrage opportunities across ${EXCHANGE_COUNT} exchanges — cross-exchange, CEX vs DEX, triangular and funding-rate spreads, plus a paper trading bot to practice risk-free. Free 3-day trial.`,
   },

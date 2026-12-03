@@ -76,6 +76,16 @@ export default async function PaymentPage() {
         />
       </div>
 
+            <div className="card mt-6">
+        <h2 className="text-sm font-semibold text-slate-200">What your payment status means</h2>
+        <ul className="mt-3 space-y-2 text-sm text-slate-400">
+          <li><span className="font-medium text-slate-200">Payment received</span> — your transfer details reached us.</li>
+          <li><span className="font-medium text-slate-200">Checking</span> — we are matching your note code or transaction ID.</li>
+          <li><span className="font-medium text-slate-200">Pro approved</span> — payment matched and Pro is active on your account.</li>
+          <li><span className="font-medium text-slate-200">Could not match yet</span> — check the amount and note code, then tap Check again or use the manual review below.</li>
+        </ul>
+      </div>
+
       <details className="card mt-6">
         <summary className="cursor-pointer text-sm font-semibold text-slate-300">
           Manual review alternative (if the automatic check is unavailable)
