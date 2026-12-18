@@ -80,7 +80,7 @@ export default function PairPage({ params }: { params: { pair: string } }) {
         />
         <Breadcrumbs
           items={[
-            { label: "Arbitrage", href: "/arbitrage" },
+            { label: "Arbitrage", href: "/arbitrage/" },
             { label: `${pair.a} vs ${pair.b}` },
           ]}
         />
@@ -182,7 +182,7 @@ export default function PairPage({ params }: { params: { pair: string } }) {
             {SITE_NAME} watches {EXCHANGE_COUNT} exchanges in real time and ranks {pair.a}–
             {pair.b} opportunities by net spread — try it free for 3 days.
           </p>
-          <Link href="/signin" className="btn-primary mt-4 inline-block">
+          <Link href="/signin/" className="btn-primary mt-4 inline-block">
             Start Free 3-Day Trial
           </Link>
         </div>
@@ -195,7 +195,7 @@ export default function PairPage({ params }: { params: { pair: string } }) {
             {related.map((r) => (
               <Link
                 key={r.slug}
-                href={`/arbitrage/${r.slug}`}
+                href={`/arbitrage/${r.slug}/`}
                 className="card hover:border-emerald-500/40"
               >
                 <p className="font-semibold text-white">

@@ -3,7 +3,7 @@ import type { BlogPost } from "../../blog-posts";
 export const post: BlogPost = {
   slug: "stablecoin-arbitrage-guide",
   title: "Stablecoin Arbitrage Master Guide",
-  description: "PLACEHOLDER",
+  description: "USDT, USDC, and DAI deviate from $1.00 every day. This master guide explains how to capture peg deviations and cross-exchange stablecoin spreads, and when a discount is a depeg warning.",
   keywords: [
       "stablecoin arbitrage",
       "USDT arbitrage",

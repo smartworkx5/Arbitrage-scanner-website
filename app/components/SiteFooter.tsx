@@ -14,28 +14,28 @@ const COLUMNS: {
   {
     title: "Product",
     links: [
-      { href: "/live", label: "Live Spreads" },
-      { href: "/arbitrage-calculator", label: "Profit Calculator" },
-      { href: "/pricing", label: "Pricing" },
-      { href: "/affiliates", label: "Affiliates" },
+      { href: "/live/", label: "Live Spreads" },
+      { href: "/arbitrage-calculator/", label: "Profit Calculator" },
+      { href: "/pricing/", label: "Pricing" },
+      { href: "/affiliates/", label: "Affiliates" },
     ],
   },
   {
     title: "Learn",
     links: [
-      { href: "/guides", label: "Guides" },
-      { href: "/blog", label: "Blog" },
-      { href: "/arbitrage", label: "Exchange Comparisons" },
-      { href: "/best-crypto-arbitrage-scanners", label: "Best Scanners" },
-      { href: "/glossary", label: "Glossary" },
+      { href: "/guides/", label: "Guides" },
+      { href: "/blog/", label: "Blog" },
+      { href: "/arbitrage/", label: "Exchange Comparisons" },
+      { href: "/best-crypto-arbitrage-scanners/", label: "Best Scanners" },
+      { href: "/glossary/", label: "Glossary" },
     ],
   },
   {
     title: "Company",
     links: [
-      { href: "/about", label: "About" },
-      { href: "/privacy", label: "Privacy" },
-      { href: "/signin", label: "Sign in" },
+      { href: "/about/", label: "About" },
+      { href: "/privacy/", label: "Privacy" },
+      { href: "/signin/", label: "Sign in" },
     ],
   },
 ];

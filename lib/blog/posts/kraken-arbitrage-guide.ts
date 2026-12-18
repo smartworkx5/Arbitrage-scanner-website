@@ -69,5 +69,6 @@ export const post: BlogPost = {
           }
         ],
       },
+      { type: "p", text: "Trading Kraken against Coinbase specifically? See our [Kraken arbitrage guide: Coinbase vs Kraken fees, spreads and steps](/blog/coinbase-kraken-arbitrage/) for the fee math, transfer routes and a worked example." },
   ],
 };

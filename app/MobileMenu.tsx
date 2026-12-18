@@ -12,8 +12,8 @@ export function MobileMenu() {
   const links = [
     { href: "#features", label: "Features" },
     { href: "#how-it-works", label: "How it works" },
-    { href: "/guides", label: "Guides" },
-    { href: "/blog", label: "Blog" },
+    { href: "/guides/", label: "Guides" },
+    { href: "/blog/", label: "Blog" },
     { href: "#pricing", label: "Pricing" },
     { href: "#faq", label: "FAQ" },
   ];
@@ -65,7 +65,7 @@ export function MobileMenu() {
               {signedIn ? (
                 <>
                   <Link
-                    href="/dashboard"
+                    href="/dashboard/"
                     onClick={() => setOpen(false)}
                     className="btn-primary mt-2 w-full"
                   >
@@ -84,7 +84,7 @@ export function MobileMenu() {
                 </>
               ) : (
                 <Link
-                  href="/signin"
+                  href="/signin/"
                   onClick={() => setOpen(false)}
                   className="btn-primary mt-2 w-full"
                 >

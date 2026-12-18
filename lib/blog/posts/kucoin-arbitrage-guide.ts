@@ -69,5 +69,6 @@ export const post: BlogPost = {
           }
         ],
       },
+      { type: "p", text: "KuCoin is not the only long-tail venue: our [Gate.io arbitrage guide](/blog/gateio-arbitrage-guide/) covers the same thin-book discipline — 3%+ gaps, limit orders and depth checks — on Gate.io's even longer asset tail." },
   ],
 };

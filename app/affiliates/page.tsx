@@ -64,7 +64,7 @@ export default function AffiliatesPage() {
       </section>
 
       <div className="mt-10 text-center">
-        <Link href="/signin" className="btn-primary">Create your free account</Link>
+        <Link href="/signin/" className="btn-primary">Create your free account</Link>
         <p className="mt-3 text-sm text-slate-500">Free 3-day trial included · No credit card required</p>
       </div>
     </div>

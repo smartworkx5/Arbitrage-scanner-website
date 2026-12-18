@@ -3,7 +3,7 @@ import type { BlogPost } from "../../blog-posts";
 export const post: BlogPost = {
   slug: "new-listing-arbitrage",
   title: "New Exchange Listing Arbitrage",
-  description: "PLACEHOLDER",
+  description: "Exchange listings create some of crypto's fastest cross-venue gaps. Learn the announcement-to-listing playbook, the four phases of listing edge, and how to avoid the dump.",
   keywords: [
       "new listing arbitrage",
       "exchange listing arbitrage",

@@ -15,7 +15,9 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
       "@type": "ListItem",
       position: i + 1,
       name: item.label,
-      ...(item.href ? { item: `${SITE_URL}${item.href}` } : {}),
+      ...(item.href
+        ? { item: `${SITE_URL}${item.href.endsWith("/") ? item.href : `${item.href}/`}` }
+        : {}),
     })),
   };
 
@@ -120,7 +122,7 @@ export function articleJsonLd(opts: {
     mainEntityOfPage: { "@type": "WebPage", "@id": opts.url },
     datePublished: opts.datePublished,
     dateModified: opts.dateModified,
-    author: { "@type": "Person", name: "Tasleem Sanjrani", url: `${SITE_URL}/about` },
+    author: { "@type": "Person", name: "Tasleem Sanjrani", url: `${SITE_URL}/about/` },
     publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
   };
 }

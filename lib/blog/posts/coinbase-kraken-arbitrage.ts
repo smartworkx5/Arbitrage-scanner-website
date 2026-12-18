@@ -2,8 +2,8 @@ import type { BlogPost } from "../../blog-posts";
 
 export const post: BlogPost = {
   slug: "coinbase-kraken-arbitrage",
-  title: "Coinbase vs Kraken Arbitrage Guide",
-  description: "A US-focused Coinbase vs Kraken arbitrage walkthrough: Advanced Trade vs Kraken Pro fees, fiat corridors, transfer routes, and compliance notes for US traders.",
+  title: "Kraken Arbitrage: Coinbase vs Kraken Fees, Spreads & Steps",
+  description: "Kraken arbitrage vs Coinbase: Kraken Pro and Advanced Trade fees, when spreads survive costs, transfer routes, US taxes and a worked example.",
   keywords: [
       "Coinbase vs Kraken arbitrage",
       "Kraken Pro fees",
@@ -16,10 +16,10 @@ export const post: BlogPost = {
   dateModified: "2026-10-10",
   readingMinutes: 8,
   category: "Strategies",
-  excerpt: "The all-American arbitrage pair: how Coinbase and Kraken's fee tiers, fiat rails, and order flow create tradeable gaps — and how US traders can work them compliantly.",
+  excerpt: "Kraken arbitrage against Coinbase, honestly: fee tiers, fiat rails and order flow create small gaps — and at base tiers the fees often eat them. Here is when it works.",
   image: "/images/blog/coinbase-kraken-arbitrage.svg",
   blocks: [
-      { type: "p", text: "For US-based traders, the Coinbase vs Kraken arbitrage pair is the most practical venue combination available — two long-established, US-compliant exchanges with deep books and fully legal access for American residents. This Coinbase vs Kraken arbitrage guide walks through how their different fee structures, fiat corridors, and order-flow characteristics create tradeable gaps, and how to work them without tripping over compliance or cost surprises." },
+      { type: "p", text: "Kraken arbitrage against Coinbase only works when the price gap beats both venues' fees — at base taker tiers (about 0.25% on Kraken Pro and 0.6% on Coinbase Advanced Trade) many visible spreads are already untradeable, so fee math comes first. For US-based traders, the Coinbase vs Kraken arbitrage pair is still the most practical venue combination available — two long-established, US-compliant exchanges with deep books and fully legal access for American residents. This Coinbase vs Kraken arbitrage guide walks through how their different fee structures, fiat corridors, and order-flow characteristics create tradeable gaps, and how to work them without tripping over compliance or cost surprises." },
       { type: "h2", text: "Why This Pair Matters for US Traders" },
       { type: "p", text: "Most global arbitrage content assumes access to offshore venues that US residents cannot legally use. Coinbase and Kraken solve that problem: both are available across most US states, both support USD funding natively, and both publish transparent fee schedules. The spreads between them are rarely dramatic — these are efficient, heavily watched venues — but they are real, repeatable, and tradeable without regulatory workarounds. For Americans, that combination beats a theoretically wider offshore spread that you cannot legally touch." },
       { type: "h2", text: "Coinbase's Two Fee Worlds: Retail vs Advanced Trade" },

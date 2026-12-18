@@ -240,7 +240,7 @@ export default async function LandingPage() {
               <strong className="text-slate-200"> paper trading bot</strong>.
             </p>
             <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
-              <Link href="/signin" className="btn-primary w-full sm:w-auto">
+              <Link href="/signin/" className="btn-primary w-full sm:w-auto">
                 Start Free 3-Day Trial
               </Link>
               <LaunchAppButton className="font-medium text-emerald-400 underline hover:text-emerald-300">
@@ -287,9 +287,9 @@ export default async function LandingPage() {
               </p>
               <p className="mt-3 text-sm text-slate-400">
                 See more on the{" "}
-                <Link href="/live" className="text-emerald-400 hover:text-emerald-300">live spreads page</Link>,{" "}
+                <Link href="/live/" className="text-emerald-400 hover:text-emerald-300">live spreads page</Link>,{" "}
                 <Link href="/app" className="text-emerald-400 hover:text-emerald-300">open the full app</Link>, or{" "}
-                <Link href="/arbitrage-calculator" className="text-emerald-400 hover:text-emerald-300">try the no-signup arbitrage calculator</Link>.
+                <Link href="/arbitrage-calculator/" className="text-emerald-400 hover:text-emerald-300">try the no-signup arbitrage calculator</Link>.
               </p>
             </div>
           </div>
@@ -409,28 +409,28 @@ export default async function LandingPage() {
             Free guides and explainers — understand the strategies before you trade them.
           </p>
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            <Link href="/guides/cross-exchange-arbitrage" className="card hover:border-emerald-500/40">
+            <Link href="/guides/cross-exchange-arbitrage/" className="card hover:border-emerald-500/40">
               <h3 className="font-bold text-white">Cross-Exchange Arbitrage</h3>
               <p className="mt-2 text-sm text-slate-400">Buy low on one exchange, sell high on another — the complete guide.</p>
             </Link>
-            <Link href="/guides/triangular-arbitrage" className="card hover:border-emerald-500/40">
+            <Link href="/guides/triangular-arbitrage/" className="card hover:border-emerald-500/40">
               <h3 className="font-bold text-white">Triangular Arbitrage</h3>
               <p className="mt-2 text-sm text-slate-400">Three trades, one exchange, zero transfers. How the loop works.</p>
             </Link>
-            <Link href="/guides/funding-rate-arbitrage" className="card hover:border-emerald-500/40">
+            <Link href="/guides/funding-rate-arbitrage/" className="card hover:border-emerald-500/40">
               <h3 className="font-bold text-white">Funding-Rate Arbitrage</h3>
               <p className="mt-2 text-sm text-slate-400">Earn yield market-neutral with the cash-and-carry trade.</p>
             </Link>
-            <Link href="/best-crypto-arbitrage-scanners" className="card hover:border-emerald-500/40">
+            <Link href="/best-crypto-arbitrage-scanners/" className="card hover:border-emerald-500/40">
               <h3 className="font-bold text-white">Best Arbitrage Scanners</h3>
               <p className="mt-2 text-sm text-slate-400">What separates a great scanner from a gimmick — honest buyer's guide.</p>
             </Link>
           </div>
           <p className="mt-6 text-center text-sm text-slate-400">
-            More: <Link href="/guides" className="text-emerald-300 underline">all guides</Link> ·{" "}
-            <Link href="/blog" className="text-emerald-300 underline">blog</Link> ·{" "}
-            <Link href="/arbitrage" className="text-emerald-300 underline">exchange comparisons</Link> ·{" "}
-            <Link href="/glossary" className="text-emerald-300 underline">glossary</Link>
+            More: <Link href="/guides/" className="text-emerald-300 underline">all guides</Link> ·{" "}
+            <Link href="/blog/" className="text-emerald-300 underline">blog</Link> ·{" "}
+            <Link href="/arbitrage/" className="text-emerald-300 underline">exchange comparisons</Link> ·{" "}
+            <Link href="/glossary/" className="text-emerald-300 underline">glossary</Link>
           </p>
         </section>
 
@@ -442,7 +442,7 @@ export default async function LandingPage() {
               Join Cryptoscopia today. Your first 3 days are on us.
             </p>
             <div className="mt-6 flex flex-col items-center justify-center gap-4 sm:flex-row">
-              <Link href="/signin" className="btn-primary w-full sm:w-auto">Start Free 3-Day Trial</Link>
+              <Link href="/signin/" className="btn-primary w-full sm:w-auto">Start Free 3-Day Trial</Link>
               <LaunchAppButton className="btn-secondary w-full sm:w-auto">
                 Launch App ↗
               </LaunchAppButton>

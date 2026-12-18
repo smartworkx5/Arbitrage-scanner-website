@@ -3,6 +3,24 @@
 import type { ContentBlock } from "@/lib/content";
 
 /** Minimal inline markdown: **bold** and [text](/url) links. */
+// next.config.mjs sets trailingSlash: true, so the canonical form of every
+// internal page ends in "/". Article markdown links are written without
+// the slash (577 occurrences in live posts); rendering them as-is makes
+// every internal crawl/click a 308 redirect. Normalise at render time.
+// External, protocol-relative, anchor-only, mailto/tel and file links are
+// returned unchanged; query strings and anchors are preserved.
+function canonicalHref(href: string): string {
+  if (!href.startsWith("/") || href.startsWith("//")) return href;
+  const cut = href.search(/[?#]/);
+  const path = cut === -1 ? href : href.slice(0, cut);
+  const suffix = cut === -1 ? "" : href.slice(cut);
+  if (path === "/" || path.endsWith("/")) return href;
+  if (/\.[a-z0-9]+$/i.test(path)) return href; // files: .xml, .svg, ...
+  if (path === "/app" || path.startsWith("/app/")) return href;
+  if (path === "/api" || path.startsWith("/api/")) return href;
+  return `${path}/${suffix}`;
+}
+
 function renderInline(text: string) {
   const parts = text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/g);
   return parts.map((part, i) => {
@@ -15,7 +33,8 @@ function renderInline(text: string) {
     }
     const linkMatch = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
     if (linkMatch) {
-      const [, label, href] = linkMatch;
+      const [, label, rawHref] = linkMatch;
+      const href = canonicalHref(rawHref);
       const external = href.startsWith("http");
       return (
         <a

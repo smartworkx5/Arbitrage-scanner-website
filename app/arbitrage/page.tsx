@@ -43,7 +43,7 @@ export default function ArbitrageHub() {
           {pairs.map((p) => (
             <Link
               key={p.slug}
-              href={`/arbitrage/${p.slug}`}
+              href={`/arbitrage/${p.slug}/`}
               className="card group hover:border-emerald-500/40"
             >
               <h2 className="text-xl font-bold text-white group-hover:text-emerald-300">
@@ -59,11 +59,11 @@ export default function ArbitrageHub() {
         <div className="mt-10 rounded-2xl border border-slate-800 bg-slate-900/50 p-6">
           <p className="text-slate-300">
             Want the theory first? Read{" "}
-            <Link href="/guides/cross-exchange-arbitrage" className="text-emerald-300 underline">
+            <Link href="/guides/cross-exchange-arbitrage/" className="text-emerald-300 underline">
               Cross-Exchange Arbitrage: The Complete Guide
             </Link>{" "}
             or browse all{" "}
-            <Link href="/guides" className="text-emerald-300 underline">
+            <Link href="/guides/" className="text-emerald-300 underline">
               strategy guides
             </Link>
             .
@@ -76,13 +76,13 @@ export default function ArbitrageHub() {
             full scanner free for 3 days.
           </p>
           <div className="mt-4 flex flex-wrap gap-3">
-            <Link href="/signin" className="btn-primary">
+            <Link href="/signin/" className="btn-primary">
               Start Free 3-Day Trial
             </Link>
-            <Link href="/live" className="btn-secondary">
+            <Link href="/live/" className="btn-secondary">
               Live spreads
             </Link>
-            <Link href="/arbitrage-calculator" className="btn-secondary">
+            <Link href="/arbitrage-calculator/" className="btn-secondary">
               Profit calculator
             </Link>
           </div>

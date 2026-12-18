@@ -43,7 +43,7 @@ export default function GuidesHub() {
           {guides.map((g) => (
             <Link
               key={g.slug}
-              href={`/guides/${g.slug}`}
+              href={`/guides/${g.slug}/`}
               className="card group hover:border-emerald-500/40"
             >
               <p className="text-xs font-medium uppercase tracking-wider text-emerald-400">
@@ -64,11 +64,11 @@ export default function GuidesHub() {
           <h2 className="text-xl font-bold text-white">New to arbitrage?</h2>
           <p className="mt-2 text-slate-400">
             Start with our beginner-friendly explainer{" "}
-            <Link href="/blog/what-is-crypto-arbitrage" className="text-emerald-300 underline">
+            <Link href="/blog/what-is-crypto-arbitrage/" className="text-emerald-300 underline">
               What Is Crypto Arbitrage?
             </Link>{" "}
             or browse the{" "}
-            <Link href="/glossary" className="text-emerald-300 underline">
+            <Link href="/glossary/" className="text-emerald-300 underline">
               arbitrage glossary
             </Link>
             .
@@ -82,13 +82,13 @@ export default function GuidesHub() {
             the full scanner free for 3 days.
           </p>
           <div className="mt-4 flex flex-wrap gap-3">
-            <Link href="/signin" className="btn-primary">
+            <Link href="/signin/" className="btn-primary">
               Start Free 3-Day Trial
             </Link>
-            <Link href="/arbitrage-calculator" className="btn-secondary">
+            <Link href="/arbitrage-calculator/" className="btn-secondary">
               Profit calculator
             </Link>
-            <Link href="/live" className="btn-secondary">
+            <Link href="/live/" className="btn-secondary">
               Live spreads
             </Link>
             <Link href="/#pricing" className="btn-secondary">

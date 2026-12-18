@@ -75,7 +75,7 @@ export default function GuidePage({ params }: { params: { slug: string } }) {
 
         <Breadcrumbs
           items={[
-            { label: "Guides", href: "/guides" },
+            { label: "Guides", href: "/guides/" },
             { label: guide.title },
           ]}
         />
@@ -89,7 +89,7 @@ export default function GuidePage({ params }: { params: { slug: string } }) {
         <p className="mt-4 text-lg text-slate-400">{guide.excerpt}</p>
         <p className="mt-2 text-sm text-slate-400">
           By{" "}
-          <Link href="/about" className="text-emerald-400 hover:underline">
+          <Link href="/about/" className="text-emerald-400 hover:underline">
             Tasleem Sanjrani
           </Link>{" "}
           — Founder, Cryptoscopia
@@ -109,16 +109,16 @@ export default function GuidePage({ params }: { params: { slug: string } }) {
           <p className="mt-2 text-slate-300">
             Cryptoscopia detects {guide.title.toLowerCase().includes("triangular") ? "triangular loops" : guide.title.toLowerCase().includes("funding") ? "funding-rate opportunities" : guide.title.toLowerCase().includes("cex") ? "CEX vs DEX gaps" : "cross-exchange spreads"} in real time across {EXCHANGE_COUNT} exchanges — and the paper trading bot lets you practice risk-free.
           </p>
-          <Link href="/signin" className="btn-primary mt-4 inline-block">
+          <Link href="/signin/" className="btn-primary mt-4 inline-block">
             Start Free 3-Day Trial
           </Link>
           <p className="mt-4 text-sm text-slate-400">
             Next step: check a trade idea in the{" "}
-            <Link href="/arbitrage-calculator" className="text-emerald-300 underline">
+            <Link href="/arbitrage-calculator/" className="text-emerald-300 underline">
               profit calculator
             </Link>{" "}
             or watch{" "}
-            <Link href="/live" className="text-emerald-300 underline">
+            <Link href="/live/" className="text-emerald-300 underline">
               live spreads
             </Link>
             .
@@ -131,7 +131,7 @@ export default function GuidePage({ params }: { params: { slug: string } }) {
             {related.map((r) => (
               <Link
                 key={r.slug}
-                href={`/guides/${r.slug}`}
+                href={`/guides/${r.slug}/`}
                 className="card hover:border-emerald-500/40"
               >
                 <p className="text-xs uppercase tracking-wider text-emerald-400">

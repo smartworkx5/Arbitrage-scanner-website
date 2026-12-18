@@ -185,7 +185,7 @@ export default function GlossaryPage() {
         <p className="mt-4 max-w-2xl text-lg text-slate-400">
           Every term you will meet in crypto arbitrage, explained in plain
           English. Bookmark it — and if you are new, start with{" "}
-          <Link href="/blog/what-is-crypto-arbitrage" className="text-emerald-300 underline">
+          <Link href="/blog/what-is-crypto-arbitrage/" className="text-emerald-300 underline">
             What Is Crypto Arbitrage?
           </Link>
         </p>
@@ -225,7 +225,7 @@ export default function GlossaryPage() {
             Cryptoscopia finds live spreads across {EXCHANGE_COUNT} exchanges —
             try it free for 3 days.
           </p>
-          <Link href="/signin" className="btn-primary mt-4 inline-block">
+          <Link href="/signin/" className="btn-primary mt-4 inline-block">
             Start Free Trial
           </Link>
         </div>

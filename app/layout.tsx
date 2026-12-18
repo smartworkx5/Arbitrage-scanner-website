@@ -36,7 +36,10 @@ export const metadata: Metadata = {
   authors: [{ name: SITE_NAME }],
   creator: SITE_NAME,
   publisher: SITE_NAME,
-  alternates: { canonical: SITE_URL },
+  // No root canonical here: it was inherited by every page that does not
+  // set its own (signin/admin/dashboard/payment/design-system/
+  // device-blocked, 404), canonicalising them all to the homepage. Every
+  // indexable page sets its own trailing-slash canonical; homepage too.
   openGraph: {
     type: "website",
     siteName: SITE_NAME,

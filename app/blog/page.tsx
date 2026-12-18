@@ -6,27 +6,52 @@ import { formatDate } from "@/lib/format";
 import { Breadcrumbs } from "@/app/components/Seo";
 import TrialCta from "@/app/components/TrialCta";
 
-export const metadata: Metadata = {
-  title: "Crypto Arbitrage Blog — News, Guides & Market Insights",
-  description:
-    "Practical crypto arbitrage insights: strategies, market explainers, risk guides and realistic profit expectations. New articles regularly.",
-  keywords: [
-    "crypto arbitrage blog",
-    "crypto arbitrage news",
-    "arbitrage trading insights",
-    "crypto market analysis",
-  ],
-  alternates: { canonical: `${SITE_URL}/blog/` },
-  openGraph: {
-    type: "website",
-    url: `${SITE_URL}/blog/`,
-    title: "Crypto Arbitrage Blog",
-    description:
-      "Strategies, explainers and honest risk guides for crypto arbitrage traders.",
-  },
-};
-
 const PAGE_SIZE = 24;
+
+export function generateMetadata({
+  searchParams,
+}: {
+  searchParams: { page?: string; q?: string; category?: string };
+}): Metadata {
+  const filtering = Boolean(searchParams.q?.trim() || searchParams.category);
+  const totalPages = Math.max(1, Math.ceil(blogPosts.length / PAGE_SIZE));
+  const requested = Number.parseInt(searchParams.page ?? "1", 10);
+  const page = Math.min(
+    Math.max(1, Number.isNaN(requested) ? 1 : requested),
+    totalPages
+  );
+  return {
+    title:
+      page > 1 && !filtering
+        ? `Crypto Arbitrage Blog — Page ${page} of ${totalPages}`
+        : "Crypto Arbitrage Blog — News, Guides & Market Insights",
+    description:
+      "Practical crypto arbitrage insights: strategies, market explainers, risk guides and realistic profit expectations. New articles regularly.",
+    keywords: [
+      "crypto arbitrage blog",
+      "crypto arbitrage news",
+      "arbitrage trading insights",
+      "crypto market analysis",
+    ],
+    // Page 2..7 are real indexable listings: self-canonical, not page 1.
+    // Search/filter views are thin duplicates: noindex, follow.
+    alternates: {
+      canonical:
+        page > 1 && !filtering
+          ? `${SITE_URL}/blog/?page=${page}`
+          : `${SITE_URL}/blog/`,
+    },
+    ...(filtering ? { robots: { index: false, follow: true } } : {}),
+    openGraph: {
+      type: "website",
+      url: `${SITE_URL}/blog/`,
+      title: "Crypto Arbitrage Blog",
+      description:
+        "Strategies, explainers and honest risk guides for crypto arbitrage traders.",
+    },
+  };
+}
+
 /** Preferred display order; only categories that actually have posts show. */
 const CATEGORY_ORDER = ["Basics", "Strategies", "Markets", "Risk"];
 
@@ -212,7 +237,7 @@ export default function BlogIndex({
             {pagePosts.map((post) => (
               <Link
                 key={post.slug}
-                href={`/blog/${post.slug}`}
+                href={`/blog/${post.slug}/`}
                 className="card group hover:border-emerald-500/40 overflow-hidden"
               >
                 {post.image && (

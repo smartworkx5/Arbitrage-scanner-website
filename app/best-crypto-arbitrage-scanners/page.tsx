@@ -146,7 +146,7 @@ export default function ComparisonPage() {
             Full access — {EXCHANGE_COUNT} exchanges, all 4 strategies, paper trading bot. No
             credit card.
           </p>
-          <Link href="/signin" className="btn-primary mt-4 inline-block">
+          <Link href="/signin/" className="btn-primary mt-4 inline-block">
             Start Free Trial
           </Link>
         </div>

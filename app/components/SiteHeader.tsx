@@ -14,11 +14,11 @@ import HeaderAuth from "./HeaderAuth";
  * auth-aware actions, following the old homepage MobileMenu pattern.
  */
 const NAV_LINKS = [
-  { href: "/live", label: "Live Spreads" },
-  { href: "/arbitrage-calculator", label: "Calculator" },
-  { href: "/guides", label: "Guides" },
-  { href: "/blog", label: "Blog" },
-  { href: "/pricing", label: "Pricing" },
+  { href: "/live/", label: "Live Spreads" },
+  { href: "/arbitrage-calculator/", label: "Calculator" },
+  { href: "/guides/", label: "Guides" },
+  { href: "/blog/", label: "Blog" },
+  { href: "/pricing/", label: "Pricing" },
 ];
 
 export default function SiteHeader() {
@@ -92,7 +92,7 @@ export default function SiteHeader() {
                 {signedIn ? (
                   <>
                     <Link
-                      href="/dashboard"
+                      href="/dashboard/"
                       onClick={() => setOpen(false)}
                       className="btn-primary mt-2 w-full"
                     >
@@ -112,14 +112,14 @@ export default function SiteHeader() {
                 ) : (
                   <>
                     <Link
-                      href="/signin"
+                      href="/signin/"
                       onClick={() => setOpen(false)}
                       className="rounded-lg px-4 py-3 text-slate-300 hover:bg-slate-800 hover:text-white"
                     >
                       Sign in
                     </Link>
                     <Link
-                      href="/signin"
+                      href="/signin/"
                       onClick={() => setOpen(false)}
                       className="btn-primary mt-2 w-full"
                     >

@@ -3,7 +3,7 @@ import type { BlogPost } from "../../blog-posts";
 export const post: BlogPost = {
   slug: "altcoin-arbitrage-strategy",
   title: "Altcoin Arbitrage Strategy Guide",
-  description: "PLACEHOLDER",
+  description: "Mid-cap altcoins produce the wildest cross-exchange gaps in crypto. Learn to find them, filter by real liquidity, size for thin books, and survive the volatility that creates the edge.",
   keywords: [
       "altcoin arbitrage",
       "altcoin arbitrage strategy",

@@ -84,7 +84,7 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
           />
         )}
         <Breadcrumbs
-          items={[{ label: "Blog", href: "/blog" }, { label: post.title }]}
+          items={[{ label: "Blog", href: "/blog/" }, { label: post.title }]}
         />
         <p className="text-sm font-medium uppercase tracking-wider text-emerald-400">
           {post.category}
@@ -94,7 +94,7 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
         </h1>
         <p className="mt-2 text-sm text-slate-400">
           By{" "}
-          <Link href="/about" className="text-emerald-400 hover:underline">
+          <Link href="/about/" className="text-emerald-400 hover:underline">
             Tasleem Sanjrani
           </Link>{" "}
           — Founder, Cryptoscopia
@@ -125,7 +125,7 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
             Cryptoscopia monitors {EXCHANGE_COUNT} exchanges in real time — try
             it free for 3 days.
           </p>
-          <Link href="/signin" className="btn-primary mt-4 inline-block">
+          <Link href="/signin/" className="btn-primary mt-4 inline-block">
             Start Free Trial
           </Link>
         </div>
@@ -135,7 +135,7 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
             {related.map((r) => (
               <Link
                 key={r.slug}
-                href={`/blog/${r.slug}`}
+                href={`/blog/${r.slug}/`}
                 className="card hover:border-emerald-500/40"
               >
                 <p className="text-xs uppercase tracking-wider text-emerald-400">

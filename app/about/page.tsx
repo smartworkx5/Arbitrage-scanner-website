@@ -92,7 +92,7 @@ export default function AboutPage() {
               </a>
               <br />
               For account and data questions, see our{" "}
-              <Link href="/privacy" className="text-emerald-400 hover:underline">
+              <Link href="/privacy/" className="text-emerald-400 hover:underline">
                 Privacy Policy
               </Link>
               .

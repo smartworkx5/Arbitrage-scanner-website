@@ -3,7 +3,7 @@ import type { BlogPost } from "../../blog-posts";
 export const post: BlogPost = {
   slug: "ethereum-arbitrage-guide",
   title: "Ethereum Arbitrage: Complete 2026 Guide",
-  description: "PLACEHOLDER",
+  description: "ETH still prints tradeable cross-exchange spreads in 2026, especially when ETF flows swing. This guide covers spread mechanics, staking and L2 edges, triangular routes, costs, and risk management.",
   keywords: [
       "ethereum arbitrage",
       "ETH arbitrage strategy",

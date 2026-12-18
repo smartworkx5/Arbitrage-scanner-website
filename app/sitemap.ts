@@ -11,17 +11,17 @@ import { pairs } from "@/lib/pairs";
 const u = (path: string) => (path === "/" ? `${SITE_URL}/` : `${SITE_URL}${path}/`);
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
+  // No lastModified on static/pair pages: claiming every page changed at
+  // every deploy (the old `lastModified: now`) is false freshness and
+  // Google discounts it. Blog/guide entries keep their real dateModified.
   return [
     {
       url: u("/"),
-      lastModified: now,
       changeFrequency: "weekly",
       priority: 1,
     },
     {
       url: u("/guides"),
-      lastModified: now,
       changeFrequency: "weekly",
       priority: 0.9,
     },
@@ -33,55 +33,46 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     {
       url: u("/arbitrage"),
-      lastModified: now,
       changeFrequency: "weekly",
       priority: 0.9,
     },
     {
       url: u("/live"),
-      lastModified: now,
       changeFrequency: "daily",
       priority: 0.9,
     },
     {
       url: u("/arbitrage-calculator"),
-      lastModified: now,
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: u("/affiliates"),
-      lastModified: now,
       changeFrequency: "monthly",
       priority: 0.6,
     },
     {
       url: u("/pricing"),
-      lastModified: now,
       changeFrequency: "monthly",
       priority: 0.8,
     },
     ...pairs.map((p) => ({
       url: u(`/arbitrage/${p.slug}`),
-      lastModified: now,
       changeFrequency: "monthly" as const,
       priority: 0.7,
     })),
     {
       url: u("/best-crypto-arbitrage-scanners"),
-      lastModified: now,
       changeFrequency: "monthly",
       priority: 0.9,
     },
     {
       url: u("/glossary"),
-      lastModified: now,
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: u("/blog"),
-      lastModified: now,
       changeFrequency: "weekly",
       priority: 0.9,
     },
@@ -93,13 +84,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     {
       url: u("/about"),
-      lastModified: now,
       changeFrequency: "monthly",
       priority: 0.6,
     },
     {
       url: u("/privacy"),
-      lastModified: now,
       changeFrequency: "yearly",
       priority: 0.3,
     },

@@ -3,7 +3,7 @@ import type { BlogPost } from "../../blog-posts";
 export const post: BlogPost = {
   slug: "solana-arbitrage-guide",
   title: "Solana Arbitrage: Speed Advantages",
-  description: "PLACEHOLDER",
+  description: "Solana's sub-second finality makes it one of the best chains for cross-venue arbitrage. Learn where SOL spreads appear, how to execute them, and which risks still apply.",
   keywords: [
       "solana arbitrage",
       "SOL arbitrage strategy",

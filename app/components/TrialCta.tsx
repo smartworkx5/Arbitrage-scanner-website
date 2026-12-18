@@ -13,7 +13,7 @@ export default function TrialCta() {
           Cryptoscopia scans {EXCHANGE_COUNT} exchanges in real time and ranks live arbitrage
           gaps. Start your free trial — no credit card required.
         </p>
-        <Link href="/signin" className="btn-primary mt-5">
+        <Link href="/signin/" className="btn-primary mt-5">
           Start Free 3-Day Trial
         </Link>
       </div>

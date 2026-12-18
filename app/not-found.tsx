@@ -20,13 +20,13 @@ export default function NotFound() {
         Try one of these instead:
       </p>
       <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-        <Link href="/live" className="btn-primary">
+        <Link href="/live/" className="btn-primary">
           See live spreads
         </Link>
-        <Link href="/arbitrage-calculator" className="btn-secondary">
+        <Link href="/arbitrage-calculator/" className="btn-secondary">
           Profit calculator
         </Link>
-        <Link href="/blog" className="btn-secondary">
+        <Link href="/blog/" className="btn-secondary">
           Read the blog
         </Link>
       </div>
