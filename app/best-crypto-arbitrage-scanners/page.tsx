@@ -6,9 +6,9 @@ import { Breadcrumbs, faqJsonLd } from "@/app/components/Seo";
 import type { ContentBlock } from "@/lib/content";
 
 export const metadata: Metadata = {
-  title: "Best Crypto Arbitrage Scanners — What to Look For (2026)",
+  title: "Best Crypto Arbitrage Scanners in 2026, Compared Honestly",
   description:
-    "Compare crypto arbitrage scanners: what separates a great scanner from a gimmick. Exchange coverage, speed, strategy support, paper trading and pricing — explained honestly.",
+    "Best crypto arbitrage scanners compared: exchange coverage, data speed, net-spread ranking, alerts, paper trading and pricing — plus the red flags that separate real tools from gimmicks.",
   keywords: [
     "best crypto arbitrage scanner",
     "crypto arbitrage scanner comparison",

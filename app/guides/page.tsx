@@ -6,7 +6,7 @@ import { Breadcrumbs } from "@/app/components/Seo";
 import TrialCta from "@/app/components/TrialCta";
 
 export const metadata: Metadata = {
-  title: "Crypto Arbitrage Guides — Strategies Explained Step by Step",
+  title: "Crypto Arbitrage Guides: Strategies, Costs & Risks Explained",
   description:
     "Free in-depth guides to crypto arbitrage strategies: cross-exchange, triangular, funding-rate (cash-and-carry) and CEX vs DEX arbitrage. Learn how each works, what it costs, and the risks.",
   keywords: [

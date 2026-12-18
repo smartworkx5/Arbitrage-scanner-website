@@ -19,8 +19,8 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const pair = pairs.find((p) => p.slug === params.pair);
   if (!pair) return {};
-  const title = `${pair.a} vs ${pair.b} Arbitrage — Price Differences Explained`;
-  const description = `Why ${pair.a} and ${pair.b} price the same crypto differently, what it costs to arbitrage between them, and how traders capture the spread.`;
+  const title = `${pair.a} vs ${pair.b} Arbitrage: Live Spreads, Fees & How to Trade`;
+  const description = `${pair.a} vs ${pair.b} arbitrage explained: live price spreads, spot fees on both exchanges, transfer costs and risks, and how traders capture the gap net of fees.`;
   return {
     title,
     description,
@@ -50,6 +50,14 @@ export default function PairPage({ params }: { params: { pair: string } }) {
     {
       q: `Can I arbitrage between ${pair.a} and ${pair.b}?`,
       a: `Yes. Like any two exchanges with separate order books, ${pair.a} and ${pair.b} price the same tokens differently at times. Profitability depends on the spread surviving trading fees, withdrawal/network costs and slippage — always calculate net, not gross.`,
+    },
+    {
+      q: `How do I calculate net profit on a ${pair.a}–${pair.b} trade?`,
+      a: `Start with the gross spread between the ${pair.a} buy price and the ${pair.b} sell price, then subtract the spot trading fee on both exchanges, any withdrawal or network fee if coins must move, and expected slippage at your trade size. Only the remainder is real profit, so a spread smaller than your total costs is not tradable even if it looks positive.`,
+    },
+    {
+      q: `Where can I see live ${pair.a} vs ${pair.b} spreads?`,
+      a: `The live table on this page compares current ${pair.a} and ${pair.b} prices, and our free live spreads page ranks gaps across Binance, Bybit, OKX, KuCoin and Gate.io every minute. The full Cryptoscopia scanner watches all ${EXCHANGE_COUNT} exchanges in real time with alerts.`,
     },
     {
       q: `How long do ${pair.a} vs ${pair.b} price gaps last?`,
@@ -102,6 +110,20 @@ export default function PairPage({ params }: { params: { pair: string } }) {
         <h2 className="pt-6 text-2xl font-bold text-white">
           Live {pair.a} vs {pair.b} spreads
         </h2>
+        <p className="mt-3 leading-relaxed text-slate-300">
+          The table below compares current prices on {pair.a} and {pair.b}.
+          Rows are ranked by estimated net spread after typical fees, because
+          the gross gap alone overstates what you keep. For gaps across more
+          venues, see the{" "}
+          <Link href="/live/" className="text-emerald-300 underline">
+            free live arbitrage spreads page
+          </Link>
+          , and read the{" "}
+          <Link href="/guides/cross-exchange-arbitrage/" className="text-emerald-300 underline">
+            cross-exchange arbitrage guide
+          </Link>{" "}
+          before trading any of them.
+        </p>
         <div className="mt-4">
           <PairLive a={pair.a} b={pair.b} />
         </div>

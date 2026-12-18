@@ -5,7 +5,7 @@ import { PricingCards, HowPayingWorks } from "../components/PricingCards";
 import { softwareAppJsonLd } from "../components/Seo";
 
 export const metadata: Metadata = {
-  title: "Pricing — Free 3-Day Trial, Then Pro $24.99/month",
+  title: "Cryptoscopia Pricing: Free 3-Day Trial, Pro $24.99/Month",
   description:
     "Cryptoscopia pricing: try everything free for 3 days — no credit card required. Then Pro is $24.99/month, paid in USDT via Binance with auto-verification.",
   alternates: { canonical: `${SITE_URL}/pricing/` },

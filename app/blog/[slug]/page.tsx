@@ -122,12 +122,21 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
             See arbitrage opportunities live
           </h2>
           <p className="mt-2 text-slate-300">
-            Cryptoscopia monitors {EXCHANGE_COUNT} exchanges in real time — try
-            it free for 3 days.
+            See today&apos;s live crypto arbitrage spreads free, or open the
+            full scanner — Cryptoscopia monitors {EXCHANGE_COUNT} exchanges in
+            real time.
           </p>
-          <Link href="/signin/" className="btn-primary mt-4 inline-block">
-            Start Free Trial
-          </Link>
+          <div className="mt-4 flex flex-wrap justify-center gap-3">
+            <Link href="/live/" className="btn-secondary">
+              Free live spreads
+            </Link>
+            <Link href="/arbitrage/" className="btn-secondary">
+              Exchange pair comparisons
+            </Link>
+            <Link href="/signin/" className="btn-primary">
+              Start Free Trial
+            </Link>
+          </div>
         </div>
         <div className="mt-10">
           <h2 className="text-xl font-bold text-white">Keep reading</h2>
